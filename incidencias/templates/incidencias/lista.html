@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ nombre_entidad|title }} | ViajaChile{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-pagina">
+    <div>
+        <p class="sobretitulo">Administración</p>
+        <h1>{{ nombre_entidad|title }}</h1>
+    </div>
+    <a class="boton" href="{% url 'web:'|add:nombre_ruta|add:'-crear' %}">Crear registro</a>
+</div>
+
+{% if messages %}
+    {% for message in messages %}<p class="mensaje {{ message.tags }}">{{ message }}</p>{% endfor %}
+{% endif %}
+
+{% if filas %}
+<div class="tabla-contenedor">
+    <table>
+        <thead>
+            <tr>{% for columna in columnas %}<th>{{ columna|title }}</th>{% endfor %}<th>Acciones</th></tr>
+        </thead>
+        <tbody>
+            {% for fila in filas %}
+            <tr>
+                {% for valor in fila.valores %}<td>{{ valor|default:"—" }}</td>{% endfor %}
+                <td class="acciones">
+                    <a href="{% url 'web:'|add:nombre_ruta|add:'-detalle' fila.objeto.pk %}">Ver</a>
+                    <a href="{% url 'web:'|add:nombre_ruta|add:'-editar' fila.objeto.pk %}">Editar</a>
+                    <a href="{% url 'web:'|add:nombre_ruta|add:'-eliminar' fila.objeto.pk %}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="vacio">
+    <p>Aún no hay registros de {{ nombre_entidad }}.</p>
+    <a href="{% url 'web:'|add:nombre_ruta|add:'-crear' %}">Crear el primero</a>
+</div>
+{% endif %}
+{% endblock %}

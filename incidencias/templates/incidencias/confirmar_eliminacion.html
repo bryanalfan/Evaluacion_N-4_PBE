@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block titulo %}Eliminar {{ nombre_entidad }} | ViajaChile{% endblock %}
+
+{% block contenido %}
+<p class="sobretitulo">Confirmación requerida</p>
+<h1>Eliminar {{ nombre_entidad }}</h1>
+<p>¿Seguro que deseas eliminar <strong>{{ object }}</strong>? Esta acción no se puede deshacer.</p>
+<form method="post" class="acciones-pagina">
+    {% csrf_token %}
+    <button class="boton boton-peligro" type="submit">Sí, eliminar</button>
+    <a class="enlace" href="{% url 'web:'|add:nombre_ruta|add:'-detalle' object.pk %}">Cancelar</a>
+</form>
+{% endblock %}

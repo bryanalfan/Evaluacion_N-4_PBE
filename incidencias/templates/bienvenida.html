@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}Descubre tu próximo viaje | ViajaChile{% endblock %}
+
+{% block estilos %}
+<style>
+    .estado { padding: 12px; border-radius: 8px; background: #e0f2fe; }
+    .datos { line-height: 1.8; }
+</style>
+{% endblock %}
+
+{% block contenido %}
+<h1>Tu próxima aventura comienza aquí</h1>
+<p>Explora destinos, encuentra experiencias y administra tus viajes desde ViajaChile.</p>
+
+<section class="datos">
+    <h2>Explora nuestra oferta</h2>
+    <p>Destinos disponibles: <strong>{{ cantidad_destinos }}</strong></p>
+    <p>Paquetes turísticos: <strong>{{ cantidad_paquetes }}</strong></p>
+    <p>Reservas confirmadas: <strong>{{ reservas_confirmadas }}</strong></p>
+</section>
+
+<p class="estado">Gestiona destinos, categorías, paquetes, viajeros, reservas y reseñas.</p>
+<p><small>Consulta realizada: {{ fecha_consulta }}</small></p>
+
+<a class="boton" href="{% url 'web:destinos-lista' %}">Administrar destinos</a>
+<a class="boton" href="{% url 'web:categorias-lista' %}">Administrar categorías</a>
+<a class="boton" href="{% url 'web:paquetes-lista' %}">Administrar paquetes</a>
+<a class="boton" href="{% url 'web:viajeros-lista' %}">Administrar viajeros</a>
+<a class="boton" href="{% url 'web:reservas-lista' %}">Administrar reservas</a>
+<a class="boton" href="{% url 'web:resenas-lista' %}">Administrar reseñas</a>
+<a class="boton" href="/api/">Explorar la API REST</a>
+{% endblock %}

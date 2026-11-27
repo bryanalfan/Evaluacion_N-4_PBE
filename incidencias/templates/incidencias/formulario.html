@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ view.object|yesno:"Editar,Crear" }} {{ nombre_entidad }} | ViajaChile{% endblock %}
+
+{% block contenido %}
+<p class="sobretitulo">Administración</p>
+<h1>{% if view.object %}Editar{% else %}Crear{% endif %} {{ nombre_entidad }}</h1>
+<form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="grupo-campo{% if field.field.widget.input_type == 'checkbox' %} grupo-checkbox{% endif %}">
+        {% if field.field.widget.input_type == 'checkbox' %}
+            <label for="{{ field.id_for_label }}">{{ field }} {{ field.label }}</label>
+        {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+        {% endif %}
+        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="acciones-pagina">
+        <button class="boton" type="submit">Guardar</button>
+        <a class="enlace" href="{% url 'web:'|add:nombre_ruta|add:'-lista' %}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

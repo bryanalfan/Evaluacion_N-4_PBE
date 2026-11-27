@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titulo %}Detalle de {{ nombre_entidad }} | ViajaChile{% endblock %}
+
+{% block contenido %}
+<p class="sobretitulo">Detalle de {{ nombre_entidad }}</p>
+<h1>{{ object }}</h1>
+<dl class="detalle">
+    {% for etiqueta, valor in campos %}
+    <div><dt>{{ etiqueta|title }}</dt><dd>{{ valor|default:"—" }}</dd></div>
+    {% endfor %}
+</dl>
+<div class="acciones-pagina">
+    <a class="boton" href="{% url 'web:'|add:nombre_ruta|add:'-editar' object.pk %}">Editar</a>
+    <a class="boton boton-secundario" href="{% url 'web:'|add:nombre_ruta|add:'-eliminar' object.pk %}">Eliminar</a>
+    <a class="enlace" href="{% url 'web:'|add:nombre_ruta|add:'-lista' %}">Volver al listado</a>
+</div>
+{% endblock %}
